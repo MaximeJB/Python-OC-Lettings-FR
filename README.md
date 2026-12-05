@@ -9,26 +9,26 @@ Site web d'Orange County Lettings
 - Compte GitHub avec accès en lecture à ce repository
 - Git CLI
 - SQLite3 CLI
-- Interpréteur Python, version 3.6 ou supérieure
+- Interpréteur Python, version 3.11 ou supérieure
 
-Dans le reste de la documentation sur le développement local, il est supposé que la commande `python` de votre OS shell exécute l'interpréteur Python ci-dessus (à moins qu'un environnement virtuel ne soit activé).
+Dans le reste de la documentation sur le développement local, il est supposé que la commande `python` du shell de votre OS exécute l'interpréteur Python ci-dessus (à moins qu'un environnement virtuel ne soit activé).
 
 ### macOS / Linux
 
 #### Cloner le repository
 
 - `cd /path/to/put/project/in`
-- `git clone https://github.com/OpenClassrooms-Student-Center/Python-OC-Lettings-FR.git`
+- `git clone https://github.com/MaximeJB/Python-OC-Lettings-FR.git`
 
 #### Créer l'environnement virtuel
 
 - `cd /path/to/Python-OC-Lettings-FR`
 - `python -m venv venv`
-- `apt-get install python3-venv` (Si l'étape précédente comporte des erreurs avec un paquet non trouvé sur Ubuntu)
+- `sudo apt-get install python3-venv` (si l'étape précédente comporte des erreurs avec un paquet non trouvé sur Ubuntu)
 - Activer l'environnement `source venv/bin/activate`
 - Confirmer que la commande `python` exécute l'interpréteur Python dans l'environnement virtuel
 `which python`
-- Confirmer que la version de l'interpréteur Python est la version 3.6 ou supérieure `python --version`
+- Confirmer que la version de l'interpréteur Python est la version 3.11 ou supérieure `python --version`
 - Confirmer que la commande `pip` exécute l'exécutable pip dans l'environnement virtuel, `which pip`
 - Pour désactiver l'environnement, `deactivate`
 
@@ -53,10 +53,11 @@ Dans le reste de la documentation sur le développement local, il est supposé q
 - `source venv/bin/activate`
 - `pytest`
 
-#### Panel d'administration
+#### Interface d'administration
 
-- Aller sur `http://localhost:8000/admin`
-- Connectez-vous avec l'utilisateur `admin`, mot de passe `Abc1234!`
+- Créer un compte administrateur : `python manage.py createsuperuser`
+- Aller sur `http://localhost:8000/admin` et se connecter avec ce compte.
+- La base de démonstration `oc-lettings-site.sqlite3` est fournie par l'énoncé d'OpenClassrooms. Si elle sert à un déploiement, changer d'abord le mot de passe de son compte `admin` : `python manage.py changepassword admin`.
 
 ### Windows
 
@@ -72,13 +73,13 @@ Utilisation de PowerShell, comme ci-dessus sauf :
 Le déploiement utilise un pipeline CI/CD automatisé :
 
 1. **Push sur master** → GitHub Actions se déclenche
-2. **CI (Intégration Continue)** → Exécute flake8 et pytest avec couverture >80%
-3. **Build Docker** → Construit l'image et la push sur Docker Hub
+2. **CI (Intégration Continue)** → Exécute flake8 et pytest avec une couverture ≥ 80 %
+3. **Build Docker** → Construit l'image et l'envoie sur Docker Hub
 4. **CD (Déploiement Continu)** → Déclenche le déploiement sur Render
 
 ### Configuration requise
 
-#### Secrets GitHub (Settings → Secrets → Actions)
+#### Secrets GitHub (Settings → Secrets and variables → Actions)
 
 - `DOCKER_USERNAME` : Nom d'utilisateur Docker Hub
 - `DOCKER_PASSWORD` : Token d'accès Docker Hub
@@ -88,7 +89,7 @@ Le déploiement utilise un pipeline CI/CD automatisé :
 
 - `SECRET_KEY` : Clé secrète Django 
 - `DEBUG` : `False`
-- `ALLOWED_HOSTS` : Domaine Render (ex: `mon-app.onrender.com`)
+- `ALLOWED_HOSTS` : Domaine Render (ex. : `mon-app.onrender.com`)
 - `SENTRY_DSN` : DSN Sentry pour le monitoring
 
 ### Étapes de déploiement
